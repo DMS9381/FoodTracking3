@@ -1,0 +1,393 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Tracking Application</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+</head>
+
+<body class="bg-light p-4" style="font-family: Arial, sans-serif;">
+
+<div class="container mt-5" id="loginSection">
+  <div class="row">
+    <div class="col-12 col-sm-8 col-md-6 col-lg-4 mx-auto">
+      <div class="card shadow">
+        <div class="card-body text-center">
+
+          <h3 style="font-family:'Roboto',sans-serif;">
+            Food Tracking Application
+          </h3>
+
+          <input type="text" id="loginUser" class="form-control mt-3" placeholder="Username">
+          <input type="password" id="pass" class="form-control mt-2" placeholder="Password">
+
+          <button class="btn btn-primary w-100 mt-3" id="loginBtn">Login</button>
+          <div id="loginMessage" class="fw-bold mt-2"></div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="container mt-5 d-none" id="foodSection">
+  <div class="row">
+    <div class="col-12 col-md-8 col-lg-6 mx-auto">
+      <div class="card shadow">
+        <div class="card-body">
+
+          <h4>Food Tracker</h4>
+          <h6>Enter Weight & Height</h6>
+
+          <input type="number" id="weight" class="form-control mt-2" placeholder="Enter Weight (kg)">
+          <input type="number" id="height" class="form-control mt-2" placeholder="Enter Height (meters)">
+          <button class="btn btn-primary w-100 mt-2" id="bmiBtn">Calculate BMI</button>
+
+          <div id="bmiResult" class="fw-bold mt-2"></div>
+
+         
+          <select id="BreakFast" class="form-select mt-3">
+            <option value="">Select Breakfast</option>
+            <option value="Idli" data-price="40" data-cal="120">Idli - ₹40</option>
+            <option value="Dosa" data-price="60" data-cal="200">Dosa - ₹60</option>
+            <option value="Poha" data-price="50" data-cal="180">Poha - ₹50</option>
+            <option value="Upma" data-price="45" data-cal="170">Upma - ₹45</option>
+            <option value="Omelette" data-price="35" data-cal="150">Omelette - ₹35</option>
+            <option value="Bread Butter" data-price="30" data-cal="220">Bread Butter - ₹30</option>
+          </select>
+<input type="number" id="qty" min="1" class="form-control mt-2" placeholder="Enter quantity">
+
+
+          <select id="Lunch" class="form-select mt-2">
+            <option value="">Select Lunch</option>
+            <option value="Veg Meals" data-price="150" data-cal="500">Veg Meals - ₹150</option>
+            <option value="Chicken Biryani" data-price="220" data-cal="700">Chicken Biryani - ₹220</option>
+            <option value="Curd Rice" data-price="90" data-cal="350">Curd Rice - ₹90</option>
+            <option value="Rajma Rice" data-price="130" data-cal="450">Rajma Rice - ₹130</option>
+            <option value="Paneer Curry" data-price="180" data-cal="480">Paneer Curry - ₹180</option>
+          </select>
+<input type="number" id="qty" min="1" class="form-control mt-2" placeholder="Enter quantity">
+
+          <select id="Snacks" class="form-select mt-2">
+            <option value="">Select Snacks</option>
+            <option value="Samosa" data-price="20" data-cal="150">Samosa - ₹20</option>
+            <option value="Sandwich" data-price="80" data-cal="250">Sandwich - ₹80</option>
+            <option value="Burger" data-price="120" data-cal="550">Burger - ₹120</option>
+            <option value="French Fries" data-price="100" data-cal="400">French Fries - ₹100</option>
+            <option value="Chips" data-price="30" data-cal="160">Chips - ₹30</option>
+          </select>
+<input type="number" id="qty" min="1" class="form-control mt-2" placeholder="Enter quantity">
+
+          <select id="Dinner" class="form-select mt-2">
+            <option value="">Select Dinner</option>
+            <option value="Chapati Curry" data-price="120" data-cal="400">Chapati Curry - ₹120</option>
+            <option value="Fried Rice" data-price="140" data-cal="420">Fried Rice - ₹140</option>
+            <option value="Grilled Chicken" data-price="200" data-cal="480">Grilled Chicken - ₹200</option>
+            <option value="Dal Tadka" data-price="110" data-cal="350">Dal Tadka - ₹110</option>
+            <option value="Fish Curry" data-price="240" data-cal="520">Fish Curry - ₹240</option>
+          </select>
+<input type="number" id="qty" min="1" class="form-control mt-2" placeholder="Enter quantity">
+
+
+          <select id="Drinks" class="form-select mt-2">
+            <option value="">Select Drinks</option>
+            <option value="Tea" data-price="15" data-cal="60">Tea - ₹15</option>
+            <option value="Coffee" data-price="25" data-cal="80">Coffee - ₹25</option>
+            <option value="Fresh Juice" data-price="70" data-cal="120">Fresh Juice - ₹70</option>
+            <option value="Soft Drink" data-price="40" data-cal="150">Soft Drink - ₹40</option>
+            <option value="Milkshake" data-price="90" data-cal="300">Milkshake - ₹90</option>
+          </select>
+
+          <input type="number" id="qty" min="1" class="form-control mt-2" placeholder="Enter quantity">
+
+          <button class="btn btn-primary w-100 mt-3" id="addBtn">Add Food</button>
+          <div id="addFoodMessage" class="fw-bold mt-2"></div>
+
+          <button class="btn btn-primary w-100 mt-2" id="viewHistoryBtn">View Previous History</button>
+          <button class="btn btn-primary w-100 mt-2" id="logoutBtn1">Logout</button>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="container mt-5 d-none" id="orderSection">
+  <div class="row">
+    <div class="col-12 col-md-8 col-lg-6 mx-auto">
+      <div class="card shadow">
+        <div class="card-body">
+
+          <h5>Your Current Order</h5>
+
+          <ul id="orderList" class="list-group mt-3"></ul>
+
+          <div class="fw-bold mt-3">
+            Total Price: ₹<span id="totalAmount">0.00</span>
+          </div>
+
+          <div class="fw-bold">
+            Total Calories: <span id="totalCalories">0</span> cal
+          </div>
+
+          <div id="calorieMessage" class="fw-bold mt-2"></div>
+
+          <button class="btn btn-primary w-100 mt-3" id="backBtn">Back</button>
+          <button class="btn btn-primary w-100 mt-2" id="clearBtn">Clear Order</button>
+          <button class="btn btn-primary w-100 mt-2" id="logoutBtn2">Logout</button>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="container mt-5 d-none" id="historySection">
+  <div class="row">
+    <div class="col-12 col-md-8 col-lg-6 mx-auto">
+      <div class="card shadow">
+        <div class="card-body">
+
+          <h5>Previous Orders</h5>
+          <ul id="historyList" class="list-group mt-3"></ul>
+
+          <button class="btn btn-primary w-100 mt-3" id="backBtn2">Back</button>
+          <button class="btn btn-primary w-100 mt-2" id="logoutBtn3">Logout</button>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+
+
+
+let currentUser="";
+
+class FoodItem{
+constructor(category,name,price,calories,qty){
+this.category=category;
+this.name=name;
+this.price=price;
+this.calories=calories;
+this.qty=qty;
+}
+getTotalPrice(){return this.price*this.qty;}
+getTotalCalories(){return this.calories*this.qty;}
+getDetails(){
+return this.category+" - "+this.name+" ("+this.qty+") - ₹"+
+this.getTotalPrice().toFixed(2)+" | "+this.getTotalCalories()+" cal";
+}
+}
+
+class FoodApp{
+constructor(){
+this.totalPrice=0;
+this.totalCalories=0;
+this.requiredCalories=800;
+}
+
+setCaloriesByBMI(bmi){
+if(bmi>23){
+this.requiredCalories=1000;
+$("#bmiResult").removeClass().addClass("text-danger fw-bold")
+.text("BMI: "+bmi+" (High). Eat 1000 calories per day");
+}else{
+this.requiredCalories=800;
+$("#bmiResult").removeClass().addClass("text-success fw-bold")
+.text("BMI: "+bmi+" (Normal). Eat below 800 calories per day");
+}
+}
+
+add(item){
+$("#orderList").append("<li class='list-group-item'>"+item.getDetails()+"</li>");
+this.totalPrice+=item.getTotalPrice();
+this.totalCalories+=item.getTotalCalories();
+$("#totalAmount").text(this.totalPrice.toFixed(2));
+$("#totalCalories").text(this.totalCalories);
+this.checkCalories();
+}
+
+checkCalories(){
+let box=$("#calorieMessage");
+if(this.totalCalories<this.requiredCalories){
+box.removeClass().addClass("text-warning fw-bold")
+.text("Your weight is losing (Below daily required calories)");
+}
+else if(this.totalCalories>this.requiredCalories){
+box.removeClass().addClass("text-danger fw-bold")
+.text("Your weight is gaining (Above daily required calories)");
+}
+else{
+box.removeClass().addClass("text-success fw-bold")
+.text("Perfect calorie intake for today");
+}
+}
+
+saveOrder(){
+if(this.totalPrice===0)return;
+let orders=JSON.parse(localStorage.getItem(currentUser+"_orders"))||[];
+orders.push({
+list:$("#orderList").html(),
+price:this.totalPrice,
+calories:this.totalCalories,
+date:new Date().toLocaleString()
+});
+localStorage.setItem(currentUser+"_orders",JSON.stringify(orders));
+}
+
+loadHistory(){
+let orders=JSON.parse(localStorage.getItem(currentUser+"_orders"))||[];
+$("#historyList").empty();
+if(orders.length===0){
+$("#historyList").append("<li class='list-group-item'>No Previous Orders</li>");
+return;
+}
+for(let i=0;i<orders.length;i++){
+let o=orders[i];
+$("#historyList").append(
+"<li class='list-group-item'><b>Order "+(i+1)+"</b><br>("+o.date+")<br>"+
+o.list+"<br><b>Total:</b> ₹"+o.price+" | "+o.calories+" cal</li>"
+);
+}
+}
+
+clear(){
+this.totalPrice=0;
+this.totalCalories=0;
+$("#orderList").empty();
+$("#totalAmount").text("0.00");
+$("#totalCalories").text("0");
+$("#calorieMessage").text("");
+}
+}
+
+let app=new FoodApp();
+
+
+$("#loginBtn").click(function(){
+let user=$("#loginUser").val().trim();
+let pass=$("#pass").val().trim();
+
+if(user.length<3){
+$("#loginMessage").removeClass().addClass("text-danger fw-bold")
+.text("Username must be at least 3 characters");
+return;
+}
+if(pass.length<3){
+$("#loginMessage").removeClass().addClass("text-danger fw-bold")
+.text("Enter valid password");
+return;
+}
+currentUser=user;
+$("#loginSection").addClass("d-none");
+$("#foodSection").removeClass("d-none");
+});
+
+
+$("#bmiBtn").click(function(){
+let weight=$("#weight").val();
+let height=$("#height").val();
+if(weight===""||height===""||Number(weight)<=0||Number(height)<=0){
+$("#bmiResult").removeClass().addClass("text-danger fw-bold")
+.text("Please enter valid details");
+return;
+}
+let bmi=Number(weight)/(Number(height)*Number(height));
+bmi=Math.round(bmi*100)/100;
+app.setCaloriesByBMI(bmi);
+});
+
+
+$("#addBtn").click(function(){
+let qty=$("#qty").val();
+if(qty===""||Number(qty)<=0){
+$("#addFoodMessage").removeClass().addClass("text-danger fw-bold")
+.text("Please enter quantity");
+return;
+}
+$("#addFoodMessage").text("");
+
+let categories=[
+{id:"#BreakFast",name:"Breakfast"},
+{id:"#Lunch",name:"Lunch"},
+{id:"#Snacks",name:"Snacks"},
+{id:"#Dinner",name:"Dinner"},
+{id:"#Drinks",name:"Drinks"}
+];
+
+let added=false;
+
+categories.forEach(function(cat){
+let selected=$(cat.id+" option:selected");
+if(selected.val()!==""){
+let item=new FoodItem(
+cat.name,
+selected.val(),
+Number(selected.data("price")),
+Number(selected.data("cal")),
+Number(qty)
+);
+app.add(item);
+added=true;
+}
+});
+
+if(!added){
+$("#addFoodMessage").removeClass().addClass("text-danger fw-bold")
+.text("Please select at least one food item");
+return;
+}
+
+$("select").val("");
+$("#qty").val("");
+$("#foodSection").addClass("d-none");
+$("#orderSection").removeClass("d-none");
+});
+
+$("#viewHistoryBtn").click(function(){
+app.loadHistory();
+$("#foodSection").addClass("d-none");
+$("#historySection").removeClass("d-none");
+});
+
+$("#backBtn").click(function(){
+$("#orderSection").addClass("d-none");
+$("#foodSection").removeClass("d-none");
+});
+
+$("#backBtn2").click(function(){
+$("#historySection").addClass("d-none");
+$("#foodSection").removeClass("d-none");
+});
+
+$("#clearBtn").click(function(){
+app.clear();
+});
+
+$("#logoutBtn1,#logoutBtn2,#logoutBtn3").click(function(){
+app.saveOrder();
+app.clear();
+currentUser="";
+$("#loginUser,#pass,#weight,#height,#qty").val("");
+$("select").val("");
+$("#bmiResult,#calorieMessage,#loginMessage,#addFoodMessage").text("").removeClass();
+$("#foodSection,#orderSection,#historySection").addClass("d-none");
+$("#loginSection").removeClass("d-none");
+});
+
+</script>
+
+</body>
+</html>
